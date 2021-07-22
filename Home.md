@@ -1,8 +1,8 @@
 # Chimango·AI Library Design
 
 ## TOC
-* [Purpose](purpose)
-* [Description](description)
+* [Purpose](#purpose)
+* [Description](#description)
 
 
 ## Purpose
