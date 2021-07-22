@@ -33,5 +33,27 @@ This is the main interface with the iOS Chimango·AI library, it provides access
 #### Resources
 Chimango·AI will contain a set of models resources (for example .mlmodel files for CoreML) to provide its functionality out of the box. As an alternative a client application will be able to provide its own model if those provided by the library do not offer the required service.
 
+
 #### ObjectDetection
-A model object that contains information regarding the object detection and description results.
+
+A model object that contains information regarding the object detection and description results.<br>
+![](images/ObjectDetection.png)
+
+> **NOTES**
+> 1. Although we only have a category label at the moment (matching the category with the highest confidence), an object detector model usually provides a list of <category, confidence> pairs, where confidence is in the range 0..1.
+> 2. The object detector model’s bounding box usually is in the format: (xMin, yMin, xMax, yMax), where each value is in the range 0.. 1 (0: left-most and top-most position, 1: right-most and bottom-most position). We need to consider this and perform the needed calculations when generating the BoundingBox object.
+
+
+#### Image Cutter
+
+A class that receives an original image (containing several objects) plus an array of bounding boxes around those objects and cuts the original image in several smaller images, each one containing an object.
+
+### Services
+
+#### Objects Detection **[PUBLIC]**
+
+The Chimango·AI Library allows a client application to detect objects in an image using machine learning techniques. The following simplified diagram illustrate this use case:<br>
+[TODO: Add sequence diagram]<br>
+The `ChimangoAIManager` returns an array of `ObjectDetection` objects, that contains the bounding boxes and category(or name) for the detected object.<br>
+
+> The simplest form of the ChimangoAI Library setup `ChimangoAIManager.setup()` does not require any argument. An alternative form: `ChimangoAIManager.setupWithModel(_ model: MLModel)` is been considered as declared in the **High Level Design Diagram** to cover the case where the client application wants to provide its own CoreML model. A tflite counterpart might be provided in the future as well, as Chimango AI evolves to support 3rd party AI solutions.
