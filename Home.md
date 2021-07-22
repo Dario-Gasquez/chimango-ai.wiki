@@ -1,5 +1,10 @@
 # Chimango·AI Library Design
 
+## TOC
+* [Purpose](purpose)
+* [Description](description)
+
+
 ## Purpose
 Describe the design and functionality the iOS Chimango·AI Library provides.
 
