@@ -3,6 +3,14 @@
 ## TOC
 * [Purpose](#purpose)
 * [Description](#description)
+* [High Level Design](#high-level-design)
+    * [Description](#description)
+        * [Chimango AI Manager](#chimango-ai-manager)
+        * [Resources](#resources)
+        * [ObjectDetection](#objectdetection)
+        * [Image Cutter](#image-cutter)
+    * [Services](#services)
+        * [Objects Detection](#objects-detection)
 
 
 ## Purpose
@@ -25,7 +33,8 @@ For 3rd party providers we are considering the use of:
 ![](images/ChimangoAI-hl-design.png)
 
 ### Description
-#### ChimangoAI Manager
+
+#### Chimango AI Manager
 This is the main interface with the iOS Chimango·AI library, it provides access to most of its services. It has to be prepared for use by calling `setupWithMode(ObjectDetectionMode)` before consuming its services. Currently we support two modes:
 * coco: Detects objects in the [COCO](https://cocodataset.org/#home) dataset. 
 * flowers: Detects flowers based on the [Oxford 102](https://www.robots.ox.ac.uk/~vgg/data/flowers/102/index.html) dataset.
@@ -50,8 +59,8 @@ A class that receives an original image (containing several objects) plus an arr
 
 ### Services
 
-#### Objects Detection **[PUBLIC]**
-
+#### Objects Detection
+**[PUBLIC]**
 The Chimango·AI Library allows a client application to detect objects in an image using machine learning techniques. The following simplified diagram illustrate this use case:<br>
 [TODO: Add sequence diagram]<br>
 The `ChimangoAIManager` returns an array of `ObjectDetection` objects, that contains the bounding boxes and category(or name) for the detected object.<br>
