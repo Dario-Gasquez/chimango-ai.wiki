@@ -11,7 +11,7 @@
         * [Image Cutter](#image-cutter)
     * [Services](#services)
         * [Objects Detection](#objects-detection)
-
+    * [Appendix A: Troubleshooting](#appendix-a-troubleshooting)
 
 ## Purpose
 Describe the design and functionality the iOS Chimango·AI Library provides.
@@ -60,9 +60,27 @@ A class that receives an original image (containing several objects) plus an arr
 ### Services
 
 #### Objects Detection
-**[PUBLIC]**
+
 The Chimango·AI Library allows a client application to detect objects in an image using machine learning techniques. The following simplified diagram illustrate this use case:<br>
 [TODO: Add sequence diagram]<br>
 The `ChimangoAIManager` returns an array of `ObjectDetection` objects, that contains the bounding boxes and category(or name) for the detected object.<br>
 
 > The simplest form of the ChimangoAI Library setup `ChimangoAIManager.setup()` does not require any argument. An alternative form: `ChimangoAIManager.setupWithModel(_ model: MLModel)` is been considered as declared in the **High Level Design Diagram** to cover the case where the client application wants to provide its own CoreML model. A tflite counterpart might be provided in the future as well, as Chimango AI evolves to support 3rd party AI solutions.
+
+## Appendix A: Troubleshooting
+
+### Add a Core ML .mlmodel file to a Swift Package
+**Reference article:**<br>
+https://levelup.gitconnected.com/how-to-include-a-core-ml-model-in-a-swift-package-88c44c1e1403 <br>
+
+**Problem:** <br>
+It is not posible to simple add a .mlmodel file to a Swift Package the same way we do with a Xcode project for an app, as it is not compiled automatically to the corresponding .mlmodelc directory
+
+**Solution:** <br>
+1. Compile the .mlmodel to .mlmodelc using:
+```bash
+xcrun coremlcompiler compile ModelName.mlmodel ./
+```
+2. Add .mlodelc directory and files to the Package.swift file as a resource<br>
+[TODO: Add screen shot]<br>
+> Note: In this example we included the Resources/Models directory as resources, so all the files and directories under that one will be part of the package.
