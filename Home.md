@@ -34,8 +34,8 @@ For 3rd party providers we are considering the use of:
 
 ### Description
 
-#### Chimango AI Manager
-This is the main interface with the iOS Chimango·AI library, it provides access to most of its services. It has to be prepared for use by calling `setupWithMode(ObjectDetectionMode)` before consuming its services. Currently we support two modes:
+#### VisualSearchManager
+Provides the main interface with the library's AI based visual search features. It has to be prepared for use by calling `setupWithMode(ObjectDetectionMode)` before consuming its services. Currently we support two modes:
 * coco: Detects objects in the [COCO](https://cocodataset.org/#home) dataset. 
 * flowers: Detects flowers based on the [Oxford 102](https://www.robots.ox.ac.uk/~vgg/data/flowers/102/index.html) dataset.
 
