@@ -5,7 +5,7 @@
 * [Description](#description)
 * [High Level Design](#high-level-design)
     * [Description](#description)
-        * [Chimango AI Manager](#chimango-ai-manager)
+        * [VisualSearchManager](#visualsearchmanager)
         * [Resources](#resources)
         * [ObjectDetection](#objectdetection)
         * [Image Cutter](#image-cutter)
